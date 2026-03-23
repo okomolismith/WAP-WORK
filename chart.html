@@ -1,0 +1,15 @@
+let cart = JSON.parse(localStorage.getItem('cart')) || []; // [cite: 40, 99]
+
+function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    cart.push(product); // [cite: 55, 57]
+    localStorage.setItem('cart', JSON.stringify(cart)); // [cite: 80]
+    updateCartCount();
+}
+
+function updateCartCount() {
+    document.getElementById('cart-count').innerText = cart.length; // [cite: 65, 68]
+}
+
+// Update count on page load
+updateCartCount();

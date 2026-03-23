@@ -1,0 +1,19 @@
+function validateCheckout() {
+    try {
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const cartData = JSON.parse(localStorage.getItem('cart'));
+
+        if (!name || !email) {
+            throw "All fields must be filled!"; // [cite: 90, 96]
+        }
+        if (cartData.length === 0) {
+            throw "Your cart is empty!"; // [cite: 97]
+        }
+
+        alert("Order placed successfully!");
+        localStorage.clear();
+    } catch (err) {
+        alert("Error: " + err); // Display error message to user [cite: 95]
+    }
+}
